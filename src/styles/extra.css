@@ -1,0 +1,81 @@
+/* ===== Hero slideshow ===== */
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  background-position: 50% 34%;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.2s ease, transform 6s linear;
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero__dots {
+  position: absolute;
+  z-index: 3;
+  right: clamp(22px, 5vw, 72px);
+  bottom: 34px;
+  display: flex;
+  gap: 8px;
+}
+
+.hero__dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(247, 242, 232, .35);
+  transition: background .4s, transform .4s;
+}
+
+.hero__dots span.is-active {
+  background: var(--gold);
+  transform: scale(1.35);
+}
+
+/* ===== Floating bears ===== */
+.bears {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bear {
+  position: absolute;
+  bottom: -140px;
+  opacity: 0;
+  animation: bear-float var(--dur) ease-in-out var(--delay) infinite;
+}
+
+.bear svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35));
+}
+
+@keyframes bear-float {
+  0%   { opacity: 0;   transform: translate(0, 0) rotate(calc(-8deg * var(--sway))); }
+  12%  { opacity: .55; }
+  50%  { transform: translate(calc(26px * var(--sway)), -55vh) rotate(calc(8deg * var(--sway))); }
+  88%  { opacity: .55; }
+  100% { opacity: 0;   transform: translate(calc(-18px * var(--sway)), -115vh) rotate(calc(-6deg * var(--sway))); }
+}
+
+/* ===== Phones ===== */
+@media (max-width: 767px) {
+  .bear--hide-mobile { display: none; }
+  .bear { width: 62px !important; }
+  .hero__slide { background-position: 50% 30%; }
+  .hero__dots { right: 22px; bottom: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bear { animation: none; opacity: .3; bottom: 12%; }
+  .hero__slide { transition: opacity .01ms; transform: none; }
+}
